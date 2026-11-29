@@ -44,6 +44,7 @@ pub mod mcutemp;
 #[cfg(feature = "bench")]
 pub mod memmap;
 pub mod msg;
+pub mod morse;
 pub mod name;
 pub mod part;
 pub mod pagerrx;

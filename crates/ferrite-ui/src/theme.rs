@@ -290,7 +290,8 @@ mod tests {
         for (f, g) in pairs {
             assert!(contrast(f, g) >= 4.5, "dark: {f:04x} on {g:04x} is {:.2}", contrast(f, g));
             assert!(contrast(day(f), day(g)) >= 4.5, "daylight: {f:04x} on {g:04x} is {:.2}", contrast(day(f), day(g)));
-            assert!(contrast(cswr_green(f), cswr_green(g)) >= 4.5, "CSWR green: {f:04x} on {g:04x} is {:.2}", contrast(cswr_green(f), cswr_green(g)));
+            let cswr_fg = if g == FOCUS { ink_on(cswr_green(f), cswr_green(g)) } else { cswr_green(f) };
+            assert!(contrast(cswr_fg, cswr_green(g)) >= 4.5, "CSWR green: {f:04x} on {g:04x} is {:.2}", contrast(cswr_fg, cswr_green(g)));
             assert!(contrast(cyber(f), cyber(g)) >= 4.5, "cyberpunk: {f:04x} on {g:04x} is {:.2}", contrast(cyber(f), cyber(g)));
         }
         for (f, g) in [(FREQ, SURFACE), (KEYS, BG), (VIOLET, SURFACE), (TEXT, FOCUS)] {

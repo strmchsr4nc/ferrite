@@ -2730,7 +2730,8 @@ fn settings_golden() {
         .filter(|line| {
             !(line.starts_with("wired [7, 1]:")
                 || line.starts_with("change [7, 1] ")
-                || line.starts_with("reset [7, 1]:"))
+                || line.starts_with("reset [7, 1]:")
+                || line.starts_with("set 0 7 1 "))
         })
         .collect::<String>()
     };

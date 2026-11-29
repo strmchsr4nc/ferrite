@@ -61,8 +61,9 @@ impl Decode {
 
     /// A SAME header from the Radio task (ALERTS): the alert, and its record in the event log.
     pub fn alert(app: &mut App, store: &Store, a: &SameDecoded) {
-        app.same_alert(&a.header, a.slot, a.freq);
-        if app.settings().same_on() {
+        let shown = app.same_alert(&a.header, a.slot, a.freq);
+        // Keep test headers visible in the log, but do not log warnings rejected by the configured areas.
+        if app.settings().same_on() && (shown || ferrite_core::same::is_test(&a.header.event)) {
             let name = ferrite_core::same::event_name(&a.header.event).unwrap_or("Alert");
             store.log(&Event { src: Src::Same, ago_s: 0, freq: a.freq, slot: a.slot, unread: true, id: 0, x: 0, y: 0, pos: None, name: Buf::from(name.as_bytes()), text: Buf::from(&a.header.event[..]) });
         }

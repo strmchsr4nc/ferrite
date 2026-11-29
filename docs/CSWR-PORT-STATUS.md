@@ -18,6 +18,7 @@ This repository is a public development fork of Ferrite. The CSWR work is mainta
 - Added green-mode handling for selected-row ink and outlined dim fills.
 - Added theme mapping and contrast tests.
 - Added `CSWR Green` to the theme choice list in radio settings.
+- Expanded the SAME parser to retain all 31 location codes allowed by a header, rather than only the first four; added a regression test for all 31.
 - Added a GitHub Actions workflow at `.github/workflows/cswr-check.yml` to run Rust tests and Clippy checks on CSWR branch pushes and pull requests.
 
 ## Display target

@@ -1229,6 +1229,8 @@ pub async fn task() {
         let (c0, b0, i0) = (crate::hal::time::cycles(), crate::bus::LCD_BYTES.load(Relaxed), crate::IRQ_CYCLES.load(Relaxed));
         ferrite_ui::prof::take(); // bench builds: this draw's profile alone
         if draw {
+            // CSWR-UI: follow the persisted theme setting live, including when the user changes it in Settings.
+            ferrite_ui::theme::set(app.settings().theme);
             app.render(&mut lcd, &live, &dev, store);
             (last_draw, urgent) = (now_ms(), false);
             #[cfg(feature = "bench")]

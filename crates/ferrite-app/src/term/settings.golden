@@ -1960,13 +1960,13 @@ A  VFO                   145.50000   NFM               idle       active  B  VFO
 :_ :set 0 6 8 2_ GPS off during: one of Never, Receive, Transmit, Both
 :_ :set 0 6 8 10_ GPS off during: one of Never, Receive, Transmit, Both
 :_ :set 0 6 8 none_ GPS off during: one of Never, Receive, Transmit, Both
-:_ :set 0 7 1 xyzzy_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 on_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 off_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 1_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 2_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 10_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 none_ Theme: one of Dark, Daylight, Night red, Cyberpunk
+:_ :set 0 7 1 xyzzy_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 on_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 off_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 1_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 2_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 10_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 none_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
 :_ :set 0 7 2 xyzzy_ Layout: one of Watch, Single + scope, Watch + activity
 :_ :set 0 7 2 on_ Layout: one of Watch, Single + scope, Watch + activity
 :_ :set 0 7 2 off_ Layout: one of Watch, Single + scope, Watch + activity
@@ -4273,13 +4273,13 @@ A  VFO                   145.50000   NFM               idle       active  B  VFO
 :_ :set 0 6 8 2_ GPS off during: one of Never, Receive, Transmit, Both
 :_ :set 0 6 8 10_ GPS off during: one of Never, Receive, Transmit, Both
 :_ :set 0 6 8 none_ GPS off during: one of Never, Receive, Transmit, Both
-:_ :set 0 7 1 xyzzy_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 on_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 off_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 1_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 2_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 10_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 none_ Theme: one of Dark, Daylight, Night red, Cyberpunk
+:_ :set 0 7 1 xyzzy_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 on_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 off_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 1_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 2_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 10_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 none_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
 :_ :set 0 7 2 xyzzy_ Layout: one of Watch, Single + scope, Watch + activity
 :_ :set 0 7 2 on_ Layout: one of Watch, Single + scope, Watch + activity
 :_ :set 0 7 2 off_ Layout: one of Watch, Single + scope, Watch + activity
@@ -6563,13 +6563,13 @@ A  VFO                   145.50000   NFM               idle       active  B  VFO
 :_ :set 0 6 8 2_ GPS off during: one of Never, Receive, Transmit, Both
 :_ :set 0 6 8 10_ GPS off during: one of Never, Receive, Transmit, Both
 :_ :set 0 6 8 none_ GPS off during: one of Never, Receive, Transmit, Both
-:_ :set 0 7 1 xyzzy_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 on_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 off_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 1_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 2_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 10_ Theme: one of Dark, Daylight, Night red, Cyberpunk
-:_ :set 0 7 1 none_ Theme: one of Dark, Daylight, Night red, Cyberpunk
+:_ :set 0 7 1 xyzzy_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 on_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 off_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 1_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 2_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 10_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
+:_ :set 0 7 1 none_ Theme: one of Dark, Daylight, Night red, Cyberpunk, CSWR Green
 :_ :set 0 7 2 xyzzy_ Layout: one of Watch, Single + scope, Watch + activity
 :_ :set 0 7 2 on_ Layout: one of Watch, Single + scope, Watch + activity
 :_ :set 0 7 2 off_ Layout: one of Watch, Single + scope, Watch + activity

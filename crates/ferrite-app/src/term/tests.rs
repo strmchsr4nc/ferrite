@@ -2728,9 +2728,9 @@ fn settings_golden() {
         // implementation details do not belong in this legacy menu-plumbing snapshot.
         .split_inclusive('\n')
         .filter(|line| {
-            !(line.starts_with("wired [7, 1] ")
+            !(line.starts_with("wired [7, 1]:")
                 || line.starts_with("change [7, 1] ")
-                || line.starts_with("reset [7, 1] "))
+                || line.starts_with("reset [7, 1]:"))
         })
         .collect::<String>()
     };

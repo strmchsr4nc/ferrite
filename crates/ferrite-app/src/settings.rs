@@ -806,3 +806,37 @@ pub fn tz_text(q: i8, b: &mut Buf<16>) {
         }
     }
 }
+
+
+#[cfg(test)]
+mod cswr_theme_tests {
+    use super::*;
+
+    #[test]
+    fn theme_names_keep_their_stored_indices() {
+        assert_eq!(THEMES[0], "Dark");
+        assert_eq!(THEMES[DAYLIGHT as usize], "Daylight");
+        assert_eq!(THEMES[NIGHT_RED as usize], "Night red");
+        assert_eq!(THEMES[3], "Cyberpunk");
+        assert_eq!(THEMES[CSWR_DAY_GREEN as usize], "CSWR green");
+    }
+
+    #[test]
+    fn cswr_theme_uses_normal_brightness_not_night_red_brightness() {
+        let mut settings = Settings::DEFAULT;
+        settings.brightness = 6;
+        settings.brightness_night = 2;
+
+        settings.theme = CSWR_DAY_GREEN;
+        assert_eq!(settings.brightness(), 6);
+        *settings.brightness_mut() = 8;
+        assert_eq!(settings.brightness, 8);
+        assert_eq!(settings.brightness_night, 2);
+
+        settings.theme = NIGHT_RED;
+        assert_eq!(settings.brightness(), 2);
+        *settings.brightness_mut() = 4;
+        assert_eq!(settings.brightness_night, 4);
+        assert_eq!(settings.brightness, 8);
+    }
+}

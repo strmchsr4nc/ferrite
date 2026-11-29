@@ -1,0 +1,32 @@
+name: CSWR Firmware Checks
+
+on:
+  push:
+    branches:
+      - "cswr/**"
+  pull_request:
+    branches:
+      - "cswr/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install pinned Rust toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Run unit and integration tests
+        run: cargo test
+
+      - name: Run Clippy with warnings denied
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Check radio firmware code
+        run: cargo fw-clippy -- -D warnings

@@ -4,7 +4,7 @@
 //! codes are kept, the count of all of them too.
 
 /// Location codes kept (a header may carry 31).
-pub const AREAS: usize = 4;
+pub const AREAS: usize = 31;
 
 /// One parsed header.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -13,7 +13,7 @@ pub struct SameHeader {
     pub org: [u8; 3],
     /// Event code: TOR, SVR, RWT, ...
     pub event: [u8; 3],
-    /// The first location codes, PSSCCC as a number (039173), and how many the header had.
+    /// All location codes (PSSCCC as a number, e.g. 039173), and how many the header had.
     pub areas: [u32; AREAS],
     pub n_areas: u8,
     /// Valid for this long after issue, minutes (+TTTT).
@@ -219,11 +219,12 @@ mod tests {
         assert_eq!(digits(b"4294967296"), None);
     }
 
-    /// WX-5: more areas than are kept still count; a sender longer than 8 is cut; no trailing dash is fine.
+    /// WX-5: all areas are retained for exact location filtering; sender is cut to 8; no trailing dash is fine.
     #[test]
     fn many_areas_and_a_long_sender() {
         let h = parse(b"ZCZC-CIV-CEM-000001-000002-000003-000004-000005-000006+0100-0010000-LONGSENDER9").unwrap();
-        assert_eq!((h.n_areas, h.areas), (6, [1, 2, 3, 4]));
+        assert_eq!(h.n_areas, 6);
+        assert_eq!(&h.areas[..6], &[1, 2, 3, 4, 5, 6]);
         assert_eq!((h.purge_min, h.issued_day, h.issued_min), (60, 1, 0));
         assert_eq!(&h.sender, b"LONGSEND");
         assert_eq!(org_name(&h.org), "Civil authority");

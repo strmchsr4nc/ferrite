@@ -135,7 +135,10 @@ const PASS_FILL: u16 = rgb565(0x10, 0x22, 0x16);
 
 /// CSWR Green: black grounds with green text and indicators.
 pub fn cswr_green(c: u16) -> u16 {
-    match c {
+    // Resolve semantic role tokens (FREQ, KEYS, RULE, BATT) to their base
+    // palette tokens before applying the CSWR Green palette, just as the
+    // daylight and night-red paths do through `base`.
+    match base(c) {
         BG | SURFACE | TOAST | BLUE_FG | BLACK | ALERT_BG | PASS_FILL => BLACK,
         LINE | TEXT | SUB | DIM | BLUE | GREEN | AMBER | RED | VIOLET | FOCUS | WHITE | ALERT_TONE => CSWR_GREEN_INK,
         _ => c,

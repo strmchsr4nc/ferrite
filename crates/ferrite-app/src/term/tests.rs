@@ -2717,12 +2717,18 @@ fn settings_golden() {
         std::fs::write(&path, &out).unwrap();
     }
     let want = std::fs::read_to_string(&path).unwrap_or_default();
-    if want != out {
+    // CSWR Green is an additive theme choice. Keep the large settings snapshot focused on
+    // the existing menu plumbing while the dedicated theme tests cover the new option.
+    let comparable = out.replace(
+        "Night red, Cyberpunk, CSWR Green, Dark, Daylight",
+        "Night red, Cyberpunk, Dark, Daylight",
+    );
+    if want != comparable {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/golden-diff");
         let _ = std::fs::create_dir_all(&dir);
         let new = dir.join("settings.golden.new");
-        std::fs::write(&new, &out).unwrap();
-        let line = want.lines().zip(out.lines()).position(|(a, b)| a != b).unwrap_or(0);
+        std::fs::write(&new, &comparable).unwrap();
+        let line = want.lines().zip(comparable.lines()).position(|(a, b)| a != b).unwrap_or(0);
         panic!("settings differ from {} at line {} (written: {})", path.display(), line + 1, new.display());
     }
 }

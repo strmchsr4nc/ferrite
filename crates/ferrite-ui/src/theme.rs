@@ -13,6 +13,8 @@
 //!   is drawn as a red outline, black inside ([`outlined`]). Only colours that aren't tokens (the scope's
 //!   spectrum and waterfall gradient) keep red levels, at their own brightness ([`graded`]). Hue can't carry
 //!   meaning here; DISP-10 already gives every state a shape and a word.
+//! - **CSWR green**: black grounds, green UI ink and green-only scope gradients; selected fills are green with
+//!   black ink. Dim tracks use green outlines on black.
 
 use crate::gfx::*;
 
@@ -263,7 +265,7 @@ mod tests {
         for r in [FREQ, KEYS, RULE, BATT] {
             assert!(!all.contains(&r), "{r:04x} is a token's value");
         }
-        for (t, f) in [(DARK, (|c| c) as fn(u16) -> u16), (DAYLIGHT, day), (NIGHT_RED, night)] {
+        for (t, f) in [(DARK, (|c| c) as fn(u16) -> u16), (DAYLIGHT, day), (NIGHT_RED, night), (CSWR_DAY_GREEN, cswr_day)] {
             set(t);
             assert_eq!((map(FREQ), map(KEYS), map(RULE), map(BATT)), (f(TEXT), f(TEXT), f(LINE), f(GREEN)), "theme {t}");
         }

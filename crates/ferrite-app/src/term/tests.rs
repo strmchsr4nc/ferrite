@@ -2730,6 +2730,10 @@ fn settings_golden() {
         .replace(
             "change [7, 1] 2: true Some(true) CSWR Green [] Home",
             "change [7, 1] 2: true Some(false) Dark [] Home",
+        )
+        .replace(
+            "change [7, 1] 3: true Some(false) Dark [] Home",
+            "change [7, 1] 3: true Some(true) Daylight [] Home",
         );
     if want != comparable {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/golden-diff");

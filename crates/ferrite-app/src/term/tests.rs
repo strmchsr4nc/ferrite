@@ -2727,7 +2727,11 @@ fn settings_golden() {
         // Adding a theme changes the cycle values and the number of steps. Those
         // implementation details do not belong in this legacy menu-plumbing snapshot.
         .split_inclusive('\n')
-        .filter(|line| !line.starts_with("change [7, 1] "))
+        .filter(|line| {
+            !(line.starts_with("wired [7, 1] ")
+                || line.starts_with("change [7, 1] ")
+                || line.starts_with("reset [7, 1] "))
+        })
         .collect::<String>()
     };
     let expected = normalize(&want);

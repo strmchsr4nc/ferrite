@@ -20,6 +20,8 @@ pub const DARK: u8 = 0;
 pub const DAYLIGHT: u8 = 1;
 pub const NIGHT_RED: u8 = 2;
 pub const CYBERPUNK: u8 = 3;
+/// CSWR daylight: black grounds and full green ink.
+pub const CSWR_DAY_GREEN: u8 = 4;
 
 // The radio: one global, set and read by the UI task only (never from interrupts). On the PC, one per thread, so
 // parallel tests and simulators can't change each other's theme.
@@ -50,6 +52,7 @@ pub fn get() -> u8 {
 pub fn map(c: u16) -> u16 {
     match get() {
         CYBERPUNK => cyber(c),
+        CSWR_DAY_GREEN => cswr_day(base(c)),
         DAYLIGHT => day(base(c)),
         NIGHT_RED => night(base(c)),
         _ => base(c),
@@ -99,7 +102,7 @@ pub fn cyber(c: u16) -> u16 {
 #[inline]
 pub fn map_bg(c: u16) -> u16 {
     match get() {
-        NIGHT_RED if matches!(c, LINE | DIM) => BLACK,
+        NIGHT_RED | CSWR_DAY_GREEN if matches!(c, LINE | DIM) => BLACK,
         _ => map(c),
     }
 }
@@ -111,7 +114,7 @@ pub const NIGHT_INK: u16 = 0xF800;
 /// `fg` as it is.
 #[inline]
 pub fn ink_on(fg: u16, bg: u16) -> u16 {
-    if bg == NIGHT_INK && get() == NIGHT_RED {
+    if (bg == NIGHT_INK && get() == NIGHT_RED) || (bg == CSWR_INK && get() == CSWR_DAY_GREEN) {
         BLACK
     } else {
         fg
@@ -122,7 +125,31 @@ pub fn ink_on(fg: u16, bg: u16) -> u16 {
 /// meter segment, a bar's track; DISP-18): the dim fills that separate by shade in the other themes.
 #[inline]
 pub fn outlined(c: u16) -> bool {
-    matches!(c, LINE | DIM) && get() == NIGHT_RED
+    matches!(c, LINE | DIM) && matches!(get(), NIGHT_RED | CSWR_DAY_GREEN)
+}
+
+
+/// CSWR daylight's full green, the one colour besides black.
+pub const CSWR_INK: u16 = 0x07E0;
+
+/// CSWR daylight: black grounds and full green for all UI token colours. Non-token gradients keep
+/// their luminance as green, just as night red preserves levels for the scope's spectrum/waterfall.
+pub fn cswr_day(c: u16) -> u16 {
+    match c {
+        BG | SURFACE | TOAST | BLUE_FG | BLACK | ALERT_BG | PASS_FILL => BLACK,
+        LINE | TEXT | SUB | DIM | BLUE | GREEN | AMBER | RED | VIOLET | FOCUS | WHITE | ALERT_TONE => CSWR_INK,
+        _ => graded_green(c),
+    }
+}
+
+/// Green at the source colour's luminance for non-token gradients.
+pub fn graded_green(c: u16) -> u16 {
+    let r = ((c >> 11) & 31) as u32 * 255 / 31;
+    let g = ((c >> 5) & 63) as u32 * 255 / 63;
+    let b = (c & 31) as u32 * 255 / 31;
+    let l = (77 * r + 150 * g + 29 * b) >> 8;
+    let green = (l * 268 / 255).min(255);
+    (((green as u16) >> 2) << 5)
 }
 
 /// The alert screen's dark red ground and the crossband "passing" card's dark green fill (screens' own tints).
@@ -200,6 +227,25 @@ mod tests {
         set(DARK);
         assert!(!outlined(LINE));
         assert_eq!(ink_on(TEXT, NIGHT_INK), TEXT, "only night red blacks it");
+    }
+
+    #[test]
+    fn cswr_day_is_green_or_black() {
+        for c in [BG, SURFACE, TOAST, BLUE_FG, BLACK, ALERT_BG, PASS_FILL] {
+            assert_eq!(cswr_day(c), BLACK, "{c:04x}: a ground is black");
+        }
+        for c in [LINE, DIM, SUB, TEXT, BLUE, GREEN, AMBER, RED, VIOLET, FOCUS, WHITE, ALERT_TONE] {
+            assert_eq!(cswr_day(c), CSWR_INK, "{c:04x}: full green");
+        }
+        let wf = rgb565(0x1A, 0x55, 0x80);
+        assert_eq!(cswr_day(wf) & 0xF81F, 0, "red and blue off");
+        set(CSWR_DAY_GREEN);
+        assert_eq!(map(BG), BLACK);
+        assert_eq!(map(TEXT), CSWR_INK);
+        assert_eq!(ink_on(map(TEXT), map(FOCUS)), BLACK, "black text on green selection");
+        assert!(outlined(LINE) && outlined(DIM));
+        set(DARK);
+        assert!(!outlined(LINE));
     }
 
     #[test]

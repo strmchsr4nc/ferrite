@@ -1124,8 +1124,7 @@ impl App {
         }
         // WX-10: with location codes set, a warning counts only when one of its areas is in the list; with
         // none set, every warning does.
-        let codes = &self.set.same_codes;
-        if codes.iter().any(|&c| c != 0) && !h.areas[..h.n_areas as usize].iter().any(|a| codes.contains(a)) {
+        if !same::matches_areas(h, &self.set.same_codes) {
             return false;
         }
         let mut a = AlertInfo::NONE;

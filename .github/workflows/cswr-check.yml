@@ -1,0 +1,27 @@
+name: CSWR firmware checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ui-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install pinned Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+
+      - name: Test UI crate
+        run: cargo test -p ferrite-ui
+
+      - name: Test application crate
+        run: cargo test -p ferrite-app

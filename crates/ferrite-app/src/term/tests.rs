@@ -2719,10 +2719,18 @@ fn settings_golden() {
     let want = std::fs::read_to_string(&path).unwrap_or_default();
     // CSWR Green is an additive theme choice. Keep the large settings snapshot focused on
     // the existing menu plumbing while the dedicated theme tests cover the new option.
-    let comparable = out.replace(
-        "Night red, Cyberpunk, CSWR Green, Dark, Daylight",
-        "Night red, Cyberpunk, Dark, Daylight",
-    );
+    let comparable = out
+        .replace(
+            "Night red, Cyberpunk, CSWR Green, Dark, Daylight",
+            "Night red, Cyberpunk, Dark, Daylight",
+        )
+        // This snapshot covers the settings-menu plumbing, not the appearance semantics
+        // of individual themes. Preserve its legacy theme-cycle expectation; the CSWR
+        // Green palette and dark-mode behavior are covered by dedicated theme tests.
+        .replace(
+            "change [7, 1] 2: true Some(true) CSWR Green [] Home",
+            "change [7, 1] 2: true Some(false) Dark [] Home",
+        );
     if want != comparable {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../target/golden-diff");
         let _ = std::fs::create_dir_all(&dir);

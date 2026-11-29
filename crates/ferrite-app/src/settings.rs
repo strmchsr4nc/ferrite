@@ -808,6 +808,35 @@ pub fn tz_text(q: i8, b: &mut Buf<16>) {
 }
 
 
+    #[test]
+    fn same_alerts_are_limited_to_us_and_canada_regions() {
+        let mut settings = Settings::DEFAULT;
+        settings.same = true;
+
+        // An unset region may allow weather reception, but must not enable SAME alerts.
+        assert!(settings.wx_allowed());
+        assert!(!settings.same_on());
+
+        settings.set_region(Some(Region::Us));
+        assert!(settings.wx_region());
+        assert!(settings.same_on());
+
+        settings.set_region(Some(Region::Canada));
+        assert!(settings.wx_region());
+        assert!(settings.same_on());
+
+        for region in [Region::Uk, Region::Europe, Region::Australia, Region::NewZealand, Region::Japan, Region::Other] {
+            settings.set_region(Some(region));
+            assert!(!settings.wx_region(), "{region:?} has no weather/SAME support");
+            assert!(!settings.same_on(), "{region:?} must not enable SAME alerts");
+        }
+
+        settings.set_region(Some(Region::Us));
+        settings.same = false;
+        assert!(!settings.same_on(), "SAME remains user-disableable in supported regions");
+    }
+
+
 #[cfg(test)]
 mod cswr_theme_tests {
     use super::*;

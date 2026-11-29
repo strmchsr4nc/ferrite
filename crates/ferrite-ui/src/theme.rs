@@ -246,7 +246,7 @@ mod tests {
         for r in [FREQ, KEYS, RULE, BATT] {
             assert!(!all.contains(&r), "{r:04x} is a token's value");
         }
-        for (t, f) in [(DARK, (|c| c) as fn(u16) -> u16), (DAYLIGHT, day), (NIGHT_RED, night)] {
+        for (t, f) in [(DARK, (|c| c) as fn(u16) -> u16), (DAYLIGHT, day), (NIGHT_RED, night), (CSWR_GREEN, cswr_green)] {
             set(t);
             assert_eq!((map(FREQ), map(KEYS), map(RULE), map(BATT)), (f(TEXT), f(TEXT), f(LINE), f(GREEN)), "theme {t}");
         }
@@ -263,6 +263,9 @@ mod tests {
         assert_eq!(map(BG), night(BG));
         set(DAYLIGHT);
         assert_eq!(map(BG), WHITE);
+        set(CSWR_GREEN);
+        assert_eq!(map(BG), BLACK);
+        assert_eq!(map(TEXT), CSWR_GREEN_INK);
         set(DARK);
         assert_eq!(map(BG), BG);
     }
@@ -287,6 +290,7 @@ mod tests {
         for (f, g) in pairs {
             assert!(contrast(f, g) >= 4.5, "dark: {f:04x} on {g:04x} is {:.2}", contrast(f, g));
             assert!(contrast(day(f), day(g)) >= 4.5, "daylight: {f:04x} on {g:04x} is {:.2}", contrast(day(f), day(g)));
+            assert!(contrast(cswr_green(f), cswr_green(g)) >= 4.5, "CSWR green: {f:04x} on {g:04x} is {:.2}", contrast(cswr_green(f), cswr_green(g)));
             assert!(contrast(cyber(f), cyber(g)) >= 4.5, "cyberpunk: {f:04x} on {g:04x} is {:.2}", contrast(cyber(f), cyber(g)));
         }
         for (f, g) in [(FREQ, SURFACE), (KEYS, BG), (VIOLET, SURFACE), (TEXT, FOCUS)] {

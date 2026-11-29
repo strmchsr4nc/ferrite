@@ -19,6 +19,7 @@ This repository is a public development fork of Ferrite. The CSWR work is mainta
 - Added theme mapping and contrast tests.
 - Added `CSWR Green` to the theme choice list in radio settings.
 - Expanded the SAME parser to retain all 31 location codes allowed by a header, rather than only the first four; added a regression test for all 31.
+- Added a fixed-size Morse timing decoder in `ferrite-core` with synthetic SOS and digit tests. It accepts tone-on/tone-off run durations and performs no heap allocation or floating-point math.
 - Added a GitHub Actions workflow at `.github/workflows/cswr-check.yml` to run Rust tests and Clippy checks on CSWR branch pushes and pull requests.
 
 ## Display target
@@ -28,7 +29,7 @@ This repository is a public development fork of Ferrite. The CSWR work is mainta
 | CSWR Green (day) | Black | Bright green |
 | Night Red | Black | Red |
 
-The CSWR Green option is a selectable theme in the source. It has not yet been compiled, installed, or validated on physical radio hardware.
+The CSWR Green option is a selectable theme in the source. The Morse decoder currently accepts tone-envelope run timings; the audio tone detector and on-screen output are not yet integrated. Neither feature has been compiled, installed, or validated on physical radio hardware.
 
 ## Verification status
 

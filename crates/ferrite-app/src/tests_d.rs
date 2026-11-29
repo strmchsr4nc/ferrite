@@ -483,6 +483,23 @@ fn same_location_codes() {
     assert!(t.app.same_alert(&h, 2, 16_255_000), "no codes: every warning");
 }
 
+/// WX-5/WX-10: the final (31st) SAME location code survives parsing and participates in FIPS filtering.
+#[test]
+fn same_location_code_31_is_matched() {
+    use ferrite_core::same::parse;
+    use ferrite_core::txplan::Region;
+    let h = parse(b"ZCZC-WXR-TOR-024001-024002-024003-024004-024005-024006-024007-024008-024009-024010-024011-024012-024013-024014-024015-024016-024017-024018-024019-024020-024021-024022-024023-024024-024025-024026-024027-024028-024029-024030-024031+0045-2761828-KLWX/NWS-").unwrap();
+    assert_eq!(h.n_areas, 31);
+    assert_eq!(h.areas[30], 24_031);
+
+    let mut t = T::new();
+    t.app.settings_mut().set_region(Some(Region::Us));
+    t.app.settings_mut().same_codes[0] = 24_030;
+    assert!(!t.app.same_alert(&h, 0, 16_255_000), "a non-matching saved FIPS code must filter the alert");
+    t.app.settings_mut().same_codes[0] = 24_031;
+    assert!(t.app.same_alert(&h, 0, 16_255_000), "the 31st header area must match");
+}
+
 /// Crossband has its menu number: MENU 0 3 4 (Tools) opens the crossband repeater.
 #[test]
 fn crossband_from_the_menu() {

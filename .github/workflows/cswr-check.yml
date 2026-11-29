@@ -28,5 +28,32 @@ jobs:
       - name: Run Clippy with warnings denied
         run: cargo clippy --all-targets -- -D warnings
 
-      - name: Check radio firmware code
+      - name: Check radio firmware code (receive-only)
         run: cargo fw-clippy -- -D warnings
+
+      - name: Check radio firmware code (transmit)
+        run: cargo fw-clippy --features tx -- -D warnings
+
+      - name: Check radio firmware code (bench and transmit)
+        run: cargo fw-clippy --features tx-bench -- -D warnings
+
+      - name: Check radio firmware code (bench)
+        run: cargo fw-clippy --features bench -- -D warnings
+
+      - name: Check backup reader code
+        run: cargo fw-reader-clippy -- -D warnings
+
+      - name: Build first-boot bring-up image
+        run: cargo fw-bringup
+
+      - name: Build transmit firmware image
+        run: cargo fw --features tx
+
+      - name: Build bench transmit firmware image
+        run: cargo fw --features tx-bench
+
+      - name: Build receive-only firmware image
+        run: cargo fw
+
+      - name: Build backup reader image
+        run: cargo fw-reader

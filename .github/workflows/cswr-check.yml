@@ -19,6 +19,8 @@ jobs:
 
       - name: Install pinned Rust toolchain
         uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          components: rustfmt
 
       - name: Check Rust formatting
         run: cargo fmt --all -- --check

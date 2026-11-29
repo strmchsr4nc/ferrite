@@ -313,6 +313,16 @@ mod tests {
         }
         assert_eq!(night(TEXT), NIGHT_INK, "night red: text at full red");
         assert_eq!((night(SUB), night(DIM)), (NIGHT_INK, NIGHT_INK), "night red: secondary text too (DISP-18)");
+
+        // CSWR daylight: verify the actual black/green theme has strong text contrast and a readable
+        // selected-row treatment, not merely the expected RGB565 token values.
+        assert!(contrast(CSWR_INK, BLACK) >= 4.5, "CSWR green text on black");
+        set(CSWR_DAY_GREEN);
+        assert_eq!(map(BG), BLACK);
+        assert_eq!(map(TEXT), CSWR_INK);
+        assert_eq!(map(FOCUS), CSWR_INK);
+        assert_eq!(ink_on(map(TEXT), map(FOCUS)), BLACK, "CSWR selected-row text is black on green");
+        set(DARK);
     }
 
     /// DISP-8 on the screens' own tints: text on the alert screen's ground and on the crossband "passing" card,

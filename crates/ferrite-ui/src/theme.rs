@@ -244,6 +244,10 @@ mod tests {
         set(CSWR_DAY_GREEN);
         assert_eq!(map(BG), BLACK);
         assert_eq!(map(TEXT), CSWR_INK);
+        assert_eq!(map(LINE), CSWR_INK);
+        assert_eq!(map(DIM), CSWR_INK);
+        assert_eq!(map_bg(LINE), BLACK, "dim track interior stays black");
+        assert_eq!(map_bg(DIM), BLACK, "dim track interior stays black");
         assert_eq!(ink_on(map(TEXT), map(FOCUS)), BLACK, "black text on green selection");
         assert!(outlined(LINE) && outlined(DIM));
         set(DARK);
@@ -321,6 +325,10 @@ mod tests {
         assert_eq!(map(BG), BLACK);
         assert_eq!(map(TEXT), CSWR_INK);
         assert_eq!(map(FOCUS), CSWR_INK);
+        assert_eq!(map(TOAST), BLACK);
+        assert_eq!(map(ALERT_BG), BLACK);
+        assert_eq!(map(ALERT_TONE), CSWR_INK);
+        assert_eq!(map(PASS_FILL), BLACK);
         assert_eq!(ink_on(map(TEXT), map(FOCUS)), BLACK, "CSWR selected-row text is black on green");
         set(DARK);
     }

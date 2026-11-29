@@ -101,7 +101,7 @@ pub const AGC_MAX: u8 = 10;
 pub const SCAN_PRIOS: u8 = 6;
 pub const UNITS: [&str; 3] = ["Metric", "Imperial", "Nautical"];
 pub const LAYOUTS: [&str; 3] = ["Watch", "Single + scope", "Watch + activity"];
-pub const THEMES: [&str; 4] = ["Dark", "Daylight", "Night red", "Cyberpunk"];
+pub const THEMES: [&str; 5] = ["Dark", "Daylight", "Night red", "Cyberpunk", "CSWR green"];
 pub const PIN_MODES: [&str; 3] = ["Off", "At power on", "Power on + unlock"];
 pub const ON_OFF: [&str; 2] = ["Off", "On"];
 /// Power-on message (0 7 3 2): what the logo screen shows under the version (BOOT-9).
@@ -408,6 +408,8 @@ pub const WAKE_ON: [&str; 3] = ["Keys", "Keys and RX", "Keys, RX and TX"];
 pub const DAYLIGHT: u8 = 1;
 /// The night red theme's index in [`THEMES`] (DISP-23: its own brightness).
 pub const NIGHT_RED: u8 = 2;
+/// The CSWR black-and-green theme index in [`THEMES`].
+pub const CSWR_DAY_GREEN: u8 = 4;
 /// 0 7 4 5's values.
 /// 0 6 1 (GPS-1): the stored values. Off and On are the old on/off byte's 0 and 1 (GPS-1.4: a radio keeps its
 /// setting); Auto (GPS-1.5) is new.

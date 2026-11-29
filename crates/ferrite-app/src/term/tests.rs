@@ -2729,7 +2729,12 @@ fn settings_golden() {
         let new = dir.join("settings.golden.new");
         std::fs::write(&new, &comparable).unwrap();
         let line = want.lines().zip(comparable.lines()).position(|(a, b)| a != b).unwrap_or(0);
-        panic!("settings differ from {} at line {} (written: {})", path.display(), line + 1, new.display());
+        let expected_line = want.lines().nth(line).unwrap_or("<missing>");
+        let actual_line = comparable.lines().nth(line).unwrap_or("<missing>");
+        panic!(
+            "settings differ from {} at line {}: expected {:?}, got {:?} (written: {})",
+            path.display(), line + 1, expected_line, actual_line, new.display()
+        );
     }
 }
 

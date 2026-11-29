@@ -42,6 +42,23 @@ fn digits(b: &[u8]) -> Option<u32> {
     Some(n)
 }
 
+/// Whether a parsed header targets any configured location. Zero entries are unused; an empty list
+/// preserves the radio's all-area behavior. Location codes are compared as complete six-digit values.
+pub fn matches_areas(header: &SameHeader, configured: &[u32]) -> bool {
+    let mut configured_any = false;
+    for &code in configured {
+        if code != 0 {
+            configured_any = true;
+            for &area in &header.areas[..header.n_areas as usize] {
+                if area == code {
+                    return true;
+                }
+            }
+        }
+    }
+    !configured_any
+}
+
 /// The header's start. A named `static`: the Radio task parses headers, and a short unnamed literal can land in
 /// front of a table in the slow flash, where `slowcheck` takes it for a table read from interrupt context.
 static ZCZC: [u8; 5] = *b"ZCZC-";
@@ -191,6 +208,23 @@ mod tests {
         ] {
             assert_eq!(parse(bad), None, "{:?}", core::str::from_utf8(bad));
         }
+    }
+
+    #[test]
+    fn matches_configured_same_areas_exactly() {
+        let header = parse(b"WXR-TOR-039173-039051-139069+0030-1591829-KCLE/NWS").unwrap();
+        assert!(matches_areas(&header, &[0, 0]));
+        assert!(matches_areas(&header, &[139069, 0]));
+        assert!(!matches_areas(&header, &[3917, 39051]));
+        assert!(!matches_areas(&header, &[39172, 39050]));
+        assert!(!matches_areas(&header, &[999999]));
+    }
+
+    #[test]
+    fn matches_locations_after_the_fourth_area() {
+        let header = parse(b"WXR-TOR-000001-000002-000003-000004-000005-000006+0030-1591829-KCLE/NWS").unwrap();
+        assert!(matches_areas(&header, &[6]));
+        assert!(!matches_areas(&header, &[7]));
     }
 
     #[test]

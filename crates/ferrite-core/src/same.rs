@@ -78,11 +78,15 @@ pub fn parse(h: &[u8]) -> Option<SameHeader> {
     }
     let mut t = tail.split(|&c| c == b'-');
     let purge = t.next().filter(|p| p.len() == 4)?;
-    s.purge_min = (digits(&purge[..2])? * 60 + digits(&purge[2..])?) as u16;
+    let (purge_hh, purge_mm) = (digits(&purge[..2])?, digits(&purge[2..])?);
+    if purge_mm > 59 {
+        return None;
+    }
+    s.purge_min = (purge_hh * 60 + purge_mm) as u16;
     let issued = t.next().filter(|i| i.len() == 7)?;
     s.issued_day = digits(&issued[..3])? as u16;
     let (hh, mm) = (digits(&issued[3..5])?, digits(&issued[5..])?);
-    if hh > 23 || mm > 59 {
+    if !(1..=366).contains(&s.issued_day) || hh > 23 || mm > 59 {
         return None;
     }
     s.issued_min = (hh * 60 + mm) as u16;
@@ -184,6 +188,23 @@ mod tests {
             b"WX-TOR-039173+0030-1591829-X",
             b"WXR-TO-039173+0030-1591829-X",
             b"WXR-TOR--+0030-1591829-X",
+        ] {
+            assert_eq!(parse(bad), None, "{:?}", core::str::from_utf8(bad));
+        }
+    }
+
+    #[test]
+    fn validates_same_time_fields() {
+        // The purge field is HHMM: its minute component must be a real minute.
+        assert!(parse(b"WXR-TOR-039173+9959-0010000-X").is_some());
+        assert_eq!(parse(b"WXR-TOR-039173+0099-0010000-X"), None);
+
+        // The issue date is day-of-year (001-366), followed by a 24-hour UTC time.
+        assert!(parse(b"WXR-TOR-039173+0030-0010000-X").is_some());
+        assert!(parse(b"WXR-TOR-039173+0030-3662359-X").is_some());
+        for bad in [
+            &b"WXR-TOR-039173+0030-0000000-X"[..],
+            b"WXR-TOR-039173+0030-3670000-X",
         ] {
             assert_eq!(parse(bad), None, "{:?}", core::str::from_utf8(bad));
         }
